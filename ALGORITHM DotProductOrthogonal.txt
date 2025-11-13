@@ -1,0 +1,81 @@
+ALGORITHM DotProductOrthogonal
+VAR
+    n, i : INTEGER
+    v1, v2 : ARRAY[0..9] OF REAL   // assuming vectors have max 10 elements
+    size : INTEGER
+    ps : REAL
+
+// -------------------------
+// Function version of dot product
+FUNCTION dot_product(v1: ARRAY OF REAL, v2: ARRAY OF REAL, size: INTEGER) : REAL
+VAR
+    i : INTEGER
+    sum : REAL
+BEGIN
+    sum := 0
+    FOR i := 0 TO size-1 DO
+        sum := sum + v1[i] * v2[i]
+    END_FOR
+    RETURN sum
+END
+
+// -------------------------
+// Procedure version of dot product
+PROCEDURE dot_product_proc(v1: ARRAY OF REAL, v2: ARRAY OF REAL, size: INTEGER, VAR ps: REAL)
+VAR
+    i : INTEGER
+BEGIN
+    ps := 0
+    FOR i := 0 TO size-1 DO
+        ps := ps + v1[i] * v2[i]
+    END_FOR
+END
+
+// -------------------------
+// Main algorithm
+BEGIN
+    // Example: number of vector pairs
+    n := 2
+    size := 3   // vector size
+    
+    // Example pair 1
+    v1 := [1, 0, 0]
+    v2 := [0, 1, 0]
+    
+    // Using the function
+    ps := dot_product(v1, v2, size)
+    IF ps = 0 THEN
+        Write("Function: Vectors are orthogonal")
+    ELSE
+        Write("Function: Vectors are NOT orthogonal")
+    END_IF
+
+    // Using the procedure
+    dot_product_proc(v1, v2, size, ps)
+    IF ps = 0 THEN
+        Write("Procedure: Vectors are orthogonal")
+    ELSE
+        Write("Procedure: Vectors are NOT orthogonal")
+    END_IF
+
+    // Example pair 2
+    v1 := [1, 2, 3]
+    v2 := [3, -6, 3]
+
+    // Using function
+    ps := dot_product(v1, v2, size)
+    IF ps = 0 THEN
+        Write("Function: Vectors are orthogonal")
+    ELSE
+        Write("Function: Vectors are NOT orthogonal")
+    END_IF
+
+    // Using procedure
+    dot_product_proc(v1, v2, size, ps)
+    IF ps = 0 THEN
+        Write("Procedure: Vectors are orthogonal")
+    ELSE
+        Write("Procedure: Vectors are NOT orthogonal")
+    END_IF
+
+END
